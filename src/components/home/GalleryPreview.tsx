@@ -20,22 +20,15 @@ export function GalleryPreview() {
             View the full gallery
           </ButtonLink>
         </div>
-        <div className="mt-16 grid gap-x-8 gap-y-14 md:grid-cols-12 lg:mt-20">
-          <Reveal className="md:col-span-7">
-            <Link href="/gallery" aria-label={`View ${a.title} in the gallery`}>
-              <ProjectCard project={a} />
-            </Link>
-          </Reveal>
-          <div className="grid gap-14 md:col-span-5 md:pt-24">
-            {[b, c].map((p, i) => (
-              <Reveal key={p.slug} delay={0.1 * (i + 1)}>
-                <Link href="/gallery" aria-label={`View ${p.title} in the gallery`}>
-                  <ProjectCard project={p} />
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-        </div>
+        <ul className="mt-16 grid gap-x-8 gap-y-14 md:grid-cols-3 lg:mt-20">
+          {[a, b, c].map((p, i) => (
+            <Reveal as="li" key={p.slug} delay={0.08 * i}>
+              <Link href="/gallery" aria-label={`View ${p.title} in the gallery`}>
+                <ProjectCard project={p} aspect="square" />
+              </Link>
+            </Reveal>
+          ))}
+        </ul>
       </div>
     </section>
   );
