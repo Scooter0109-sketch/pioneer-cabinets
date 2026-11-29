@@ -22,14 +22,14 @@ export const site = {
   country: "US",
 
   // ── UNVERIFIED — replace before launch ─────────────────────
-  phone: null as string | null, // e.g. "(440) 555-0123"
-  email: null as string | null, // e.g. "hello@pioneercabinets.com"
+  phone: "(216) 323-6483" as string | null,
+  email: "pioneercabinetsandflooring@gmail.com" as string | null,
   address: {
     street: null as string | null,
     postalCode: null as string | null,
   },
   hours: null as Hours[] | null, // e.g. [{ days: "Mon – Fri", hours: "9:00 – 5:00" }]
-  showroomByAppointment: null as boolean | null,
+  showroomByAppointment: true as boolean | null,
   offersInstallation: null as boolean | null, // controls "installation" wording
   social: {
     facebook: null as string | null,

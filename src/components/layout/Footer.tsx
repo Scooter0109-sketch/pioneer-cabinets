@@ -91,7 +91,7 @@ export function Footer() {
           </li>
           <li>
             {site.email ? (
-              <a href={`mailto:${site.email}`} className="hover:text-ivory">{site.email}</a>
+              <a href={`mailto:${site.email}`} className="break-all hover:text-ivory">{site.email}</a>
             ) : (
               <PlaceholderBadge className="border-sand/40 bg-transparent text-sand">Email</PlaceholderBadge>
             )}

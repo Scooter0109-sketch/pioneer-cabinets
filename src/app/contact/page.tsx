@@ -42,7 +42,7 @@ export default function ContactPage() {
           {site.phone ? <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} className="link-underline pb-1">{site.phone}</a> : <Fact value={null} placeholder="Phone number" />}
         </Info>
         <Info label="Email">
-          {site.email ? <a href={`mailto:${site.email}`} className="link-underline pb-1">{site.email}</a> : <Fact value={null} placeholder="Email address" />}
+          {site.email ? <a href={`mailto:${site.email}`} className="link-underline break-all pb-1">{site.email}</a> : <Fact value={null} placeholder="Email address" />}
         </Info>
         <Info label="Hours">
           {site.hours ? (
