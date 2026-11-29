@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────
+   Pioneer Cabinets design system
+   Warm ivory · cream · charcoal · natural oak
+   ────────────────────────────────────────────────────────────── */
+@theme {
+  --color-ivory: #f8f5ef;
+  --color-cream: #efe8dc;
+  --color-linen: #e6dccb;
+  --color-sand: #d8c8ae;
+  --color-oak: #b08a5b;
+  --color-oak-deep: #8a6a43;
+  --color-walnut: #5b4330;
+  --color-stone: #777066;
+  --color-ink: #2b2925;
+  --color-charcoal: #1f1d1a;
+  --color-line: rgb(31 29 26 / 0.12);
+  --color-line-light: rgb(248 245 239 / 0.18);
+
+  --font-serif: var(--font-display), "Cormorant Garamond", "Crimson Text", Georgia, serif;
+  --font-sans: var(--font-body), "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: clamp(2.9rem, 6.4vw, 6.25rem);
+  --text-display--line-height: 0.98;
+  --text-headline: clamp(2.2rem, 4.2vw, 4rem);
+  --text-headline--line-height: 1.04;
+  --text-title: clamp(1.6rem, 2.4vw, 2.25rem);
+  --text-title--line-height: 1.12;
+
+  --tracking-label: 0.22em;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-fade-in: fade-in 0.6s var(--ease-luxe) both;
+  --animate-shimmer: shimmer 1.8s linear infinite;
+  --animate-indeterminate: indeterminate 1.6s var(--ease-luxe) infinite;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+@keyframes indeterminate {
+  0% { transform: translateX(-100%) scaleX(0.4); }
+  60% { transform: translateX(60%) scaleX(0.6); }
+  100% { transform: translateX(120%) scaleX(0.3); }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-ivory text-ink font-sans antialiased;
+    font-feature-settings: "ss01", "kern";
+  }
+  ::selection {
+    background: var(--color-oak);
+    color: var(--color-ivory);
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif font-normal tracking-[-0.01em] text-charcoal;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-oak);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-14;
+  }
+  .eyebrow {
+    @apply font-sans text-[0.68rem] font-medium uppercase tracking-label text-oak-deep;
+  }
+  .rule {
+    @apply h-px w-full bg-line;
+  }
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.5s var(--ease-luxe);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+  .field {
+    @apply block w-full border-0 border-b border-line bg-transparent px-0 py-3 text-[0.98rem] text-charcoal placeholder:text-stone/60 transition-colors focus:border-charcoal focus:outline-none focus:ring-0;
+  }
+  .field-label {
+    @apply mb-1 block text-[0.68rem] font-medium uppercase tracking-[0.18em] text-stone;
+  }
+  .placeholder-mark {
+    @apply inline-flex items-center gap-1.5 border border-dashed border-oak/60 bg-oak/5 px-1.5 py-0.5 font-sans text-[0.7rem] font-medium tracking-wide text-oak-deep;
+  }
+}
