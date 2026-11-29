@@ -11,7 +11,7 @@ const steps = [
 
 export function VisualizerTeaser() {
   return (
-    <section className="relative overflow-hidden bg-charcoal py-24 text-ivory sm:py-32 lg:py-40">
+    <section id="visualizer" className="relative scroll-mt-20 overflow-hidden bg-charcoal py-24 text-ivory sm:py-32 lg:py-40">
       <div className="container-x grid items-center gap-16 lg:grid-cols-12 lg:gap-20">
         <div className="lg:col-span-5">
           <Reveal>

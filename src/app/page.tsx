@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
-import { CollectionsShowcase } from "@/components/home/CollectionsShowcase";
 import { VisualizerTeaser } from "@/components/home/VisualizerTeaser";
 import { GalleryPreview } from "@/components/home/GalleryPreview";
 import { Process } from "@/components/home/Process";
@@ -23,7 +22,6 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <CollectionsShowcase />
       <VisualizerTeaser />
       <GalleryPreview />
       <Process />

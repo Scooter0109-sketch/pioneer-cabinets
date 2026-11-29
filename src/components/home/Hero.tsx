@@ -98,7 +98,7 @@ export function Hero() {
             <li>Natural Wood</li>
             <li>Contemporary</li>
           </ul>
-          <a href="#collections" className="group flex items-center gap-3 text-[0.7rem] uppercase tracking-[0.2em] hover:text-ivory">
+          <a href="#visualizer" className="group flex items-center gap-3 text-[0.7rem] uppercase tracking-[0.2em] hover:text-ivory">
             Scroll
             <span className="relative block h-10 w-px overflow-hidden bg-ivory/25">
               <span className="absolute inset-x-0 top-0 h-1/2 animate-[indeterminate_2.4s_ease-in-out_infinite] bg-ivory [transform-origin:top]" />
