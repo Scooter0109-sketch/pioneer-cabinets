@@ -35,7 +35,7 @@ export default async function CollectionPage({ params }: { params: Promise<Param
     <>
       <PageHero
         eyebrow={`${c.index} — ${c.name} Collection`}
-        title={<>{c.name} <em className="italic text-oak-deep">cabinets</em></>}
+        title={<>{c.name} <em className="italic text-brand-deep">cabinets</em></>}
         intro={c.intro}
         crumbs={[
           { name: "Collections", path: "/collections" },
@@ -47,6 +47,7 @@ export default async function CollectionPage({ params }: { params: Promise<Param
         <Reveal>
           <MediaFrame
             src={media.collections[c.slug]}
+                      position={media.collectionPosition[c.slug]}
             alt={`${c.name} kitchen cabinets in a bright kitchen`}
             variant={c.art}
             palette={palette}

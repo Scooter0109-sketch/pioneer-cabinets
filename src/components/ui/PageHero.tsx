@@ -40,7 +40,7 @@ export function PageHero({
         <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-8">
             <p className="eyebrow mb-6 flex items-center gap-4">
-              <span className="h-px w-8 bg-oak/60" aria-hidden />
+              <span className="h-px w-8 bg-brand/60" aria-hidden />
               {eyebrow}
             </p>
             <h1 className="text-display text-balance">{title}</h1>

@@ -25,7 +25,7 @@ export function Hero() {
       >
         <MediaFrame
           src={media.hero}
-          alt="A warm, light-filled kitchen with painted shaker cabinetry and a natural oak island"
+          alt={media.heroAlt}
           variant="shaker"
           palette={{ wall: "#E9E2D5", door: "#F1ECE3", counter: "#E7E3DB", accent: "#B08A5B", island: "#9B7A52" }}
           priority
@@ -33,8 +33,8 @@ export function Hero() {
           className="h-full w-full"
         />
       </motion.div>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-charcoal/90 via-charcoal/45 to-charcoal/20" aria-hidden />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-charcoal/70 via-charcoal/10 to-transparent" aria-hidden />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-charcoal/85 via-charcoal/35 to-charcoal/10" aria-hidden />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-charcoal/65 via-charcoal/5 to-transparent" aria-hidden />
 
       {!media.hero && (
         <span className="absolute right-5 top-28 bg-ivory/80 px-2 py-1 text-[0.58rem] font-medium uppercase tracking-[0.16em] text-stone backdrop-blur sm:right-8 lg:right-14">
@@ -51,7 +51,7 @@ export function Hero() {
             transition={{ duration: 1, delay: 0.3, ease }}
           >
             <span className="h-px w-10 bg-sand/70" aria-hidden />
-            Kitchen Cabinetry · Elyria, Ohio
+            Cabinets & Flooring · Elyria, Ohio
           </motion.p>
           <motion.h1
             className="text-display text-balance text-ivory"

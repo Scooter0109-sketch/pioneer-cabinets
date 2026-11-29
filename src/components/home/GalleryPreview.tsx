@@ -13,8 +13,8 @@ export function GalleryPreview() {
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             eyebrow="Project Gallery"
-            title={<>Kitchens made <em className="italic text-oak-deep">personal.</em></>}
-            intro="A look at the range of styles we design — from bright painted shaker to warm natural wood and bold contemporary color."
+            title={<>Real kitchens, <em className="italic text-brand-deep">built on craftsmanship.</em></>}
+            intro="Painted white shaker, two-tone islands and warm natural wood — a look at kitchens our team has designed and installed."
           />
           <ButtonLink href="/gallery" variant="ghost" arrow className="self-start lg:self-auto">
             View the full gallery

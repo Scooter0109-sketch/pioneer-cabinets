@@ -7,7 +7,7 @@ import { DISCLOSURE } from "@/modules/visualizer/config";
 export const metadata: Metadata = pageMetadata({
   title: "Envision Your Kitchen — AI Kitchen Cabinet Visualizer",
   description:
-    "Upload a photo of your kitchen and see it with new cabinet styles, colors, countertops and hardware. Free AI kitchen visualizer from Pioneer Cabinets in Elyria, Ohio.",
+    "Upload a photo of your kitchen and see it with new cabinet styles, colors, countertops and hardware. Free AI kitchen visualizer from Pioneer Cabinets & Flooring in Elyria, Ohio.",
   path: "/visualizer",
 });
 
@@ -18,11 +18,11 @@ export default function VisualizerPage() {
         <div className="container-x flex flex-col gap-6 pb-8 pt-6 lg:flex-row lg:items-end lg:justify-between lg:pb-10">
           <div>
             <p className="eyebrow mb-5 flex items-center gap-4">
-              <span className="h-px w-8 bg-oak/60" aria-hidden />
+              <span className="h-px w-8 bg-brand/60" aria-hidden />
               AI Kitchen Visualizer
             </p>
             <h1 className="text-headline">
-              Envision Your <em className="italic text-oak-deep">Kitchen</em>
+              Envision Your <em className="italic text-brand-deep">Kitchen</em>
             </h1>
           </div>
           <p className="max-w-md text-[0.98rem] leading-relaxed text-stone">

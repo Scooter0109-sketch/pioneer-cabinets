@@ -9,11 +9,12 @@
 export type Hours = { days: string; hours: string };
 
 export const site = {
-  name: "Pioneer Cabinets",
-  legalName: "Pioneer Cabinets",
-  tagline: "Exceptional Kitchens. Designed Around You.",
+  name: "Pioneer Cabinets & Flooring",
+  legalName: "Pioneer Cabinets & Flooring",
+  tagline: "Built on Craftsmanship",
+  headline: "Exceptional Kitchens. Designed Around You.",
   description:
-    "Pioneer Cabinets designs and supplies beautiful kitchen cabinetry for homeowners in Elyria, Lorain County and Northeast Ohio — shaker, modern, traditional, natural wood and contemporary styles with personalized design service.",
+    "Pioneer Cabinets & Flooring designs and supplies beautiful kitchen cabinetry and flooring for homeowners in Elyria, Lorain County and Northeast Ohio — shaker, modern, traditional, natural wood and contemporary styles with personalized design service.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
 
   city: "Elyria",

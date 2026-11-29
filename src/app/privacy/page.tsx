@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
-  description: "How Pioneer Cabinets collects, uses and protects information submitted through this website, including the AI kitchen visualizer.",
+  description: "How Pioneer Cabinets & Flooring collects, uses and protects information submitted through this website, including the AI kitchen visualizer.",
   path: "/privacy",
 });
 
@@ -15,7 +15,7 @@ export default function PrivacyPage() {
     <>
       <PageHero eyebrow="Legal" title="Privacy Policy" crumbs={[{ name: "Privacy Policy", path: "/privacy" }]} />
       <article className="container-x max-w-3xl py-16 sm:py-24">
-        <div className="mb-10 border-l-2 border-oak/50 bg-cream/60 p-5 text-sm leading-relaxed text-stone">
+        <div className="mb-10 border-l-2 border-brand/50 bg-cream/60 p-5 text-sm leading-relaxed text-stone">
           <PlaceholderBadge>Template — review required</PlaceholderBadge>
           <p className="mt-3">
             This is a starting template written to match how this website works. Have it reviewed by a qualified professional and update the effective

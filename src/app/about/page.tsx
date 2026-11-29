@@ -6,14 +6,15 @@ import { PlaceholderBadge } from "@/components/ui/Placeholder";
 import { Process } from "@/components/home/Process";
 import { pillars } from "@/components/home/WhyPioneer";
 import { Testimonials } from "@/components/home/Testimonials";
+import { Team } from "@/components/about/Team";
 import { FinalCta } from "@/components/home/FinalCta";
 import { media } from "@/content/media";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About Pioneer Cabinets — Kitchen Cabinetry in Elyria, Ohio",
+  title: "About Pioneer Cabinets & Flooring — Kitchen Cabinetry in Elyria, Ohio",
   description:
-    "Pioneer Cabinets is an Elyria, Ohio kitchen cabinetry business focused on craftsmanship, quality, affordability and personalized service for Lorain County and Northeast Ohio homeowners.",
+    "Pioneer Cabinets & Flooring is an Elyria, Ohio kitchen cabinetry and flooring business focused on craftsmanship, quality, affordability and personalized service for Lorain County and Northeast Ohio homeowners.",
   path: "/about",
 });
 
@@ -29,16 +30,16 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About Us"
-        title={<>Cabinetry with care, <em className="italic text-oak-deep">close to home.</em></>}
-        intro="Pioneer Cabinets helps Northeast Ohio homeowners create kitchens that are beautiful, practical and personal — with the attentive service of a local business."
+        title={<>Built on craftsmanship, <em className="italic text-brand-deep">close to home.</em></>}
+        intro="Pioneer Cabinets & Flooring helps Northeast Ohio homeowners create kitchens that are beautiful, practical and personal — with the attentive service of a local business."
         crumbs={[{ name: "About", path: "/about" }]}
       />
 
       <section className="container-x grid gap-16 py-20 sm:py-28 lg:grid-cols-12 lg:gap-20">
         <Reveal className="lg:col-span-6">
           <MediaFrame
-            src={media.about}
-            alt="The Pioneer Cabinets team reviewing cabinet door samples"
+            src={media.aboutStory}
+            alt={media.aboutStoryAlt}
             variant="shaker"
             palette={{ wall: "#ECE4D6", door: "#2E3A4E", counter: "#EDE9E2", accent: "#B08A5B", island: "#C49B68", upper: "#F1ECE2" }}
             className="aspect-[4/5] w-full"
@@ -53,19 +54,21 @@ export default function AboutPage() {
               — not overwhelming. That&rsquo;s why we take the time to understand how you live before recommending a single door style.
             </p>
             <p>
-              Based in Elyria, we work with homeowners across Lorain County and Northeast Ohio, pairing well-made cabinetry with design guidance that
+              Based in Elyria, we work with homeowners across Lorain County and Northeast Ohio, pairing well-made cabinetry and flooring with design guidance that
               fits your home, your taste and your budget.
             </p>
           </div>
-          <div className="mt-8 border-l-2 border-oak/50 bg-cream/60 p-5 text-sm leading-relaxed text-stone">
+          <div className="mt-8 border-l-2 border-brand/50 bg-cream/60 p-5 text-sm leading-relaxed text-stone">
             <PlaceholderBadge>Founder story</PlaceholderBadge>
             <p className="mt-3">
-              Add the real Pioneer Cabinets story here: who founded the business and when, the team, years of experience, suppliers or product lines
+              Add the real Pioneer Cabinets & Flooring story here: who founded the business and when, years of experience, suppliers or product lines
               carried, and any verified certifications or warranties.
             </p>
           </div>
         </Reveal>
       </section>
+
+      <Team />
 
       <section className="bg-charcoal py-20 text-ivory sm:py-28">
         <div className="container-x">

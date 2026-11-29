@@ -174,7 +174,7 @@ function Section({ n, title, summary, defaultOpen, children }: { n: string; titl
   return (
     <div className="py-1">
       <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="flex w-full items-center gap-4 py-4 text-left">
-        <span className="text-[0.65rem] tracking-[0.18em] text-oak-deep">{n}</span>
+        <span className="text-[0.65rem] tracking-[0.18em] text-brand-deep">{n}</span>
         <span className="flex-1 font-serif text-[1.35rem] leading-none text-charcoal">{title}</span>
         {!open && summary && <span className="max-w-[45%] truncate text-xs text-stone">{summary}</span>}
         <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden className={cn("shrink-0 transition-transform duration-300", open && "rotate-45")}>

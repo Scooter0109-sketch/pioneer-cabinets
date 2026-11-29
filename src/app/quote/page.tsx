@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Free Kitchen Cabinet Quote & Design Consultation",
   description:
-    "Request a free kitchen cabinet quote or schedule a design consultation with Pioneer Cabinets in Elyria, Ohio. Serving Lorain County and Northeast Ohio.",
+    "Request a free kitchen cabinet quote or schedule a design consultation with Pioneer Cabinets & Flooring in Elyria, Ohio. Serving Lorain County and Northeast Ohio.",
   path: "/quote",
 });
 
@@ -24,7 +24,7 @@ export default async function QuotePage({ searchParams }: { searchParams: Promis
     <>
       <PageHero
         eyebrow="Free Quote · Consultation"
-        title={<>Let&rsquo;s start with <em className="italic text-oak-deep">your kitchen.</em></>}
+        title={<>Let&rsquo;s start with <em className="italic text-brand-deep">your kitchen.</em></>}
         intro="Share a few details and we'll reach out personally to talk through your space, style and budget. There's no cost and no obligation."
         crumbs={[{ name: "Free Quote", path: "/quote" }]}
       />
@@ -38,7 +38,7 @@ export default async function QuotePage({ searchParams }: { searchParams: Promis
             <ol className="mt-8 space-y-7">
               {processSteps().map((s) => (
                 <li key={s.n} className="flex gap-5">
-                  <span className="font-serif text-2xl text-oak">{s.n}</span>
+                  <span className="font-serif text-2xl text-brand">{s.n}</span>
                   <div>
                     <p className="font-medium text-charcoal">{s.title}</p>
                     <p className="mt-1 text-sm leading-relaxed text-stone">{s.body}</p>

@@ -1,6 +1,6 @@
-# Pioneer Cabinets — Website
+# Pioneer Cabinets & Flooring — Website
 
-A premium, editorial website for **Pioneer Cabinets** (Elyria, Ohio), built to turn visitors into qualified kitchen-cabinet leads. It includes the signature **Envision Your Kitchen** AI visualizer.
+A premium, editorial website for **Pioneer Cabinets & Flooring** (Elyria, Ohio), built to turn visitors into qualified kitchen-cabinet leads. It includes the signature **Envision Your Kitchen** AI visualizer.
 
 **Stack:** Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · Framer Motion · Supabase (Postgres + private storage) · OpenAI GPT Image (server-side) · Resend (email) · Vercel
 

@@ -15,11 +15,11 @@ export function Testimonials() {
       <div className="container-x">
         <div className="mx-auto max-w-4xl text-center">
           <p className="eyebrow flex items-center justify-center gap-4">
-            <span className="h-px w-8 bg-oak/60" aria-hidden />
+            <span className="h-px w-8 bg-brand/60" aria-hidden />
             Client Stories
-            <span className="h-px w-8 bg-oak/60" aria-hidden />
+            <span className="h-px w-8 bg-brand/60" aria-hidden />
           </p>
-          <svg width="44" height="34" viewBox="0 0 44 34" className="mx-auto mt-12 text-oak/50" aria-hidden>
+          <svg width="44" height="34" viewBox="0 0 44 34" className="mx-auto mt-12 text-brand/50" aria-hidden>
             <path fill="currentColor" d="M0 34V20.4C0 9.6 5.6 2.8 16.8 0l2 4.2C12.6 6.4 9.6 10.4 9.4 16H18v18H0zm26 0V20.4C26 9.6 31.6 2.8 42.8 0l2 4.2C38.6 6.4 35.6 10.4 35.4 16H44v18H26z" />
           </svg>
           <div className="relative mt-10 min-h-[260px] sm:min-h-[220px]">

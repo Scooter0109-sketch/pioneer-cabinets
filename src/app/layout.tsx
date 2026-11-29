@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans, Graduate, Saira_Condensed } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Analytics } from "@/components/Analytics";
@@ -24,11 +24,15 @@ const body = DM_Sans({
   display: "swap",
 });
 
+// Logo typefaces (match the Pioneer Cabinets & Flooring logo)
+const logo = Graduate({ subsets: ["latin"], weight: "400", variable: "--font-logo-face", display: "swap" });
+const logoSub = Saira_Condensed({ subsets: ["latin"], weight: ["600"], variable: "--font-logo-sub-face", display: "swap" });
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Kitchen Cabinets in Elyria, Ohio | Pioneer Cabinets",
-    template: "%s | Pioneer Cabinets",
+    default: "Kitchen Cabinets in Elyria, Ohio | Pioneer Cabinets & Flooring",
+    template: "%s | Pioneer Cabinets & Flooring",
   },
   description: site.description,
   applicationName: site.name,
@@ -55,7 +59,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${logo.variable} ${logoSub.variable}`}>
       <body>
         <Header />
         <main id="main">{children}</main>

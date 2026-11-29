@@ -21,7 +21,7 @@ export function CollectionsShowcase() {
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             eyebrow="Cabinet Collections"
-            title={<>Five design languages. <em className="italic text-oak-deep">One standard of care.</em></>}
+            title={<>Five design languages. <em className="italic text-brand-deep">One standard of care.</em></>}
             intro="From timeless shaker to sleek modern slab, every collection is offered in a curated range of painted, stained and natural wood finishes."
           />
           <ButtonLink href="/collections" variant="ghost" arrow className="self-start lg:self-auto">
@@ -40,7 +40,7 @@ export function CollectionsShowcase() {
                   onFocus={() => setActive(i)}
                   className="group flex items-center gap-6 py-6 sm:py-7"
                 >
-                  <span className={cn("w-8 text-[0.7rem] tracking-[0.2em] transition-colors duration-500", active === i ? "text-oak-deep" : "text-stone/60")}>
+                  <span className={cn("w-8 text-[0.7rem] tracking-[0.2em] transition-colors duration-500", active === i ? "text-brand-deep" : "text-stone/60")}>
                     {item.index}
                   </span>
                   <span className="flex-1">
@@ -78,6 +78,7 @@ export function CollectionsShowcase() {
                   >
                     <MediaFrame
                       src={media.collections[c.slug]}
+                      position={media.collectionPosition[c.slug]}
                       alt={`${c.name} kitchen cabinets`}
                       variant={c.art}
                       palette={{ wall: c.tone.bg, door: c.tone.door, counter: "#ECE8E1", accent: c.tone.accent, island: c.tone.door }}

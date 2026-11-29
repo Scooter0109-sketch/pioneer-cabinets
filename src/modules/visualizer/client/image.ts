@@ -56,7 +56,7 @@ export async function downloadWithDisclosure(url: string, filename: string, demo
   ctx.fillText(text, bar * 0.5, bmp.height + bar / 2, canvas.width - bar * 7);
   ctx.textAlign = "right";
   ctx.fillStyle = "#d8c8ae";
-  ctx.fillText("Pioneer Cabinets · Envision", canvas.width - bar * 0.5, bmp.height + bar / 2);
+  ctx.fillText("Pioneer Cabinets & Flooring · Envision", canvas.width - bar * 0.5, bmp.height + bar / 2);
   const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/jpeg", 0.92));
   if (!blob) return;
   const a = document.createElement("a");

@@ -23,7 +23,7 @@ export function SectionHeading({
     <Reveal className={cn(align === "center" && "mx-auto text-center", "max-w-3xl", className)}>
       {eyebrow && (
         <p className={cn("eyebrow mb-6 flex items-center gap-4", align === "center" && "justify-center", light && "text-sand")}>
-          <span className={cn("h-px w-8", light ? "bg-sand/60" : "bg-oak/60")} aria-hidden />
+          <span className={cn("h-px w-8", light ? "bg-sand/60" : "bg-brand/60")} aria-hidden />
           {eyebrow}
         </p>
       )}

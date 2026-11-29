@@ -8,10 +8,10 @@ const base =
   "group relative inline-flex items-center justify-center gap-3 whitespace-nowrap text-[0.72rem] font-medium uppercase tracking-[0.2em] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  solid: "bg-charcoal text-ivory hover:bg-oak-deep",
+  solid: "bg-charcoal text-ivory hover:bg-brand-deep",
   outline: "border border-charcoal/80 text-charcoal hover:bg-charcoal hover:text-ivory",
   ghost: "text-charcoal",
-  light: "bg-ivory text-charcoal hover:bg-oak hover:text-ivory",
+  light: "bg-ivory text-charcoal hover:bg-brand hover:text-ivory",
   "outline-light": "border border-ivory/70 text-ivory hover:bg-ivory hover:text-charcoal",
 };
 

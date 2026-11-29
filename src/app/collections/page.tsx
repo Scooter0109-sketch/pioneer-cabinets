@@ -13,7 +13,7 @@ import { cn } from "@/lib/cn";
 export const metadata: Metadata = pageMetadata({
   title: "Kitchen Cabinet Collections — Shaker, Modern & More",
   description:
-    "Browse Pioneer Cabinets' kitchen cabinet collections: shaker, modern, traditional, natural wood and contemporary styles in curated finishes. Serving Elyria, Lorain County and Northeast Ohio.",
+    "Browse Pioneer Cabinets & Flooring's kitchen cabinet collections: shaker, modern, traditional, natural wood and contemporary styles in curated finishes. Serving Elyria, Lorain County and Northeast Ohio.",
   path: "/collections",
 });
 
@@ -22,7 +22,7 @@ export default function CollectionsPage() {
     <>
       <PageHero
         eyebrow="Cabinet Collections"
-        title={<>Find the style that <em className="italic text-oak-deep">feels like home.</em></>}
+        title={<>Find the style that <em className="italic text-brand-deep">feels like home.</em></>}
         intro="Five collections, each offered in a curated palette of painted, stained and natural wood finishes. Exact door profiles, species and colors are finalized together during your consultation."
         crumbs={[{ name: "Collections", path: "/collections" }]}
       />
@@ -35,6 +35,7 @@ export default function CollectionsPage() {
                   <div className="aspect-[4/3] transition-transform duration-[1.4s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]">
                     <MediaFrame
                       src={media.collections[c.slug]}
+                      position={media.collectionPosition[c.slug]}
                       alt={`${c.name} style kitchen cabinets`}
                       variant={c.art}
                       palette={{ wall: c.tone.bg, door: c.tone.door, counter: "#ECE8E1", accent: c.tone.accent, island: c.tone.door }}
@@ -45,7 +46,7 @@ export default function CollectionsPage() {
                 </Link>
               </Reveal>
               <Reveal delay={0.1} className="lg:col-span-5">
-                <p className="text-[0.7rem] tracking-[0.2em] text-oak-deep">{c.index} — Collection</p>
+                <p className="text-[0.7rem] tracking-[0.2em] text-brand-deep">{c.index} — Collection</p>
                 <h2 className="mt-4 text-headline">{c.name}</h2>
                 <p className="mt-3 font-serif text-[1.5rem] italic text-stone">{c.tagline}</p>
                 <p className="mt-6 text-[1rem] leading-relaxed text-stone">{c.intro}</p>

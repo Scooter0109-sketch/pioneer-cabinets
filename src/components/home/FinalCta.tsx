@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { KitchenScene } from "@/components/art/CabinetArt";
+import Image from "next/image";
 
 export function FinalCta({
   title = (
@@ -13,12 +13,8 @@ export function FinalCta({
   title?: ReactNode;
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-walnut py-28 text-ivory sm:py-36">
-      <KitchenScene
-        variant="slab"
-        palette={{ wall: "#5B4330", door: "#4A372A", counter: "#6E5644", accent: "#8A6A43", island: "#3F2F24" }}
-        className="absolute inset-0 -z-10 h-full w-full opacity-40"
-      />
+    <section className="relative isolate overflow-hidden bg-charcoal py-28 text-ivory sm:py-36">
+      <Image src="/images/projects/two-tone-islands/1.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover opacity-35" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-charcoal/80 via-charcoal/70 to-charcoal/85" aria-hidden />
       <div className="container-x text-center">
         <Reveal>

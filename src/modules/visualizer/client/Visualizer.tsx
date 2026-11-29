@@ -81,7 +81,7 @@ export function Visualizer() {
             ))}
           </ol>
           {demo && (
-            <span className="shrink-0 border border-oak/50 bg-oak/10 px-2.5 py-1 text-[0.6rem] font-medium uppercase tracking-[0.16em] text-oak-deep" title="Live AI generation is not connected yet">
+            <span className="shrink-0 border border-brand/50 bg-brand/10 px-2.5 py-1 text-[0.6rem] font-medium uppercase tracking-[0.16em] text-brand-deep" title="Live AI generation is not connected yet">
               Demo mode
             </span>
           )}
@@ -160,7 +160,7 @@ export function Visualizer() {
                       ["Bring it to life", "Send your favorite design with a free quote request."],
                     ].map(([t, d], i) => (
                       <li key={t} className="flex gap-4">
-                        <span className="font-serif text-xl text-oak">0{i + 1}</span>
+                        <span className="font-serif text-xl text-brand">0{i + 1}</span>
                         <div>
                           <p className="font-medium text-charcoal">{t}</p>
                           <p className="mt-0.5 text-sm leading-relaxed text-stone">{d}</p>
@@ -256,7 +256,7 @@ export function Visualizer() {
                     type="button"
                     onClick={() => v.generate()}
                     disabled={generating || (quota ? quota.remaining <= 0 && !quota.canUnlock : false)}
-                    className="group flex w-full items-center justify-center gap-3 bg-charcoal px-6 py-4 text-[0.74rem] font-medium uppercase tracking-[0.2em] text-ivory transition-colors duration-500 hover:bg-oak-deep disabled:opacity-50"
+                    className="group flex w-full items-center justify-center gap-3 bg-charcoal px-6 py-4 text-[0.74rem] font-medium uppercase tracking-[0.2em] text-ivory transition-colors duration-500 hover:bg-brand-deep disabled:opacity-50"
                   >
                     {generateLabel()}
                     <svg width="18" height="10" viewBox="0 0 18 10" fill="none" aria-hidden className="transition-transform duration-500 group-hover:translate-x-1">

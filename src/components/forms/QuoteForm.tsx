@@ -141,7 +141,7 @@ export function QuoteForm({ defaultType = "quote", defaultStyle, design, compact
           <div className="min-w-0 text-sm">
             <p className="font-medium text-charcoal">Your Envision design will be attached</p>
             <p className="mt-1 line-clamp-3 text-stone">{design.summary.slice(0, 3).join(" · ")}</p>
-            {design.demo && <p className="mt-1 text-xs text-oak-deep">Demo-mode design (not an AI rendering)</p>}
+            {design.demo && <p className="mt-1 text-xs text-brand-deep">Demo-mode design (not an AI rendering)</p>}
           </div>
         </div>
       )}
@@ -232,7 +232,7 @@ export function QuoteForm({ defaultType = "quote", defaultStyle, design, compact
       <label className="flex items-start gap-3 text-sm leading-relaxed text-stone">
         <input type="checkbox" name="consent" value="on" required className="mt-1 h-4 w-4 shrink-0 accent-[#1f1d1a]" aria-invalid={!!err("consent")} />
         <span>
-          I agree to be contacted by Pioneer Cabinets about my project by phone, email or text. See our{" "}
+          I agree to be contacted by Pioneer Cabinets & Flooring about my project by phone, email or text. See our{" "}
           <Link href="/privacy" className="underline underline-offset-2 hover:text-charcoal">Privacy Policy</Link>.
           {err("consent") && <span className="mt-1 block text-red-700">{err("consent")}</span>}
         </span>

@@ -24,12 +24,12 @@ export function Process() {
       <div className="container-x">
         <SectionHeading
           eyebrow="Our Process"
-          title={<>A clear path from <em className="italic text-oak-deep">first idea</em> to finished kitchen.</>}
+          title={<>A clear path from <em className="italic text-brand-deep">first idea</em> to finished kitchen.</>}
         />
         <ol className="mt-16 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
           {steps.map((s, i) => (
             <Reveal as="li" key={s.n} delay={0.08 * i} className="group relative bg-ivory p-8 transition-colors duration-700 hover:bg-cream sm:p-10">
-              <span className="font-serif text-[4.5rem] leading-none text-oak/35 transition-colors duration-700 group-hover:text-oak">{s.n}</span>
+              <span className="font-serif text-[4.5rem] leading-none text-stone/30 transition-colors duration-700 group-hover:text-brand">{s.n}</span>
               <h3 className="mt-10 font-serif text-title text-charcoal">{s.title}</h3>
               <p className="mt-4 text-[0.95rem] leading-relaxed text-stone">{s.body}</p>
             </Reveal>

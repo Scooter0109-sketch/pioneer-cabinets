@@ -51,13 +51,13 @@ export function EmailGate({ quota, onSubmit, onClose }: { quota: Quota; onSubmit
           <label className="flex items-start gap-3 text-sm leading-relaxed text-stone">
             <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-[#1f1d1a]" />
             <span>
-              Pioneer Cabinets may contact me about my kitchen project. See our <Link href="/privacy" className="underline underline-offset-2">Privacy Policy</Link>.
+              Pioneer Cabinets & Flooring may contact me about my kitchen project. See our <Link href="/privacy" className="underline underline-offset-2">Privacy Policy</Link>.
             </span>
           </label>
           {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
           <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
             <button type="button" onClick={onClose} className="px-6 py-3 text-[0.72rem] font-medium uppercase tracking-[0.18em] text-stone hover:text-charcoal">Not now</button>
-            <button type="submit" disabled={busy} className="bg-charcoal px-7 py-[0.95rem] text-[0.72rem] font-medium uppercase tracking-[0.2em] text-ivory transition-colors hover:bg-oak-deep disabled:opacity-50">
+            <button type="submit" disabled={busy} className="bg-charcoal px-7 py-[0.95rem] text-[0.72rem] font-medium uppercase tracking-[0.2em] text-ivory transition-colors hover:bg-brand-deep disabled:opacity-50">
               {busy ? "Unlocking…" : "Unlock & generate"}
             </button>
           </div>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { nav, site } from "@/content/site";
 import { collections } from "@/content/collections";
 import { PlaceholderBadge } from "@/components/ui/Placeholder";
-import { Logo } from "./Logo";
+import { LogoFull } from "./Logo";
 
 const socials = [
   { key: "instagram", label: "Instagram" },
@@ -18,9 +18,9 @@ export function Footer() {
     <footer className="bg-charcoal text-ivory/75">
       <div className="container-x grid gap-14 py-20 md:grid-cols-2 lg:grid-cols-12 lg:gap-10 lg:py-24">
         <div className="lg:col-span-4">
-          <Logo light />
+          <LogoFull light className="!mx-0 max-w-[280px]" />
           <p className="mt-8 max-w-sm text-[0.95rem] leading-relaxed text-ivory/60">
-            Kitchen cabinetry and personalized design for homeowners in {site.city}, {site.primaryServiceAreas.slice(1).join(" and ")}.
+            Kitchen cabinetry, flooring and personalized design for homeowners in {site.city}, {site.primaryServiceAreas.slice(1).join(" and ")}.
           </p>
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-[0.7rem] uppercase tracking-[0.18em]">
             {socials.map((s) => {

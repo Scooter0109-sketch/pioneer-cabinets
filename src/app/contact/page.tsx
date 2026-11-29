@@ -8,9 +8,9 @@ import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact Pioneer Cabinets — Elyria, Ohio",
+  title: "Contact Pioneer Cabinets & Flooring — Elyria, Ohio",
   description:
-    "Contact Pioneer Cabinets for kitchen cabinets in Elyria, Ohio. Hours, contact information and service areas across Lorain County and Northeast Ohio.",
+    "Contact Pioneer Cabinets & Flooring for kitchen cabinets in Elyria, Ohio. Hours, contact information and service areas across Lorain County and Northeast Ohio.",
   path: "/contact",
 });
 
@@ -19,7 +19,7 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact"
-        title={<>We&rsquo;d love to <em className="italic text-oak-deep">hear from you.</em></>}
+        title={<>We&rsquo;d love to <em className="italic text-brand-deep">hear from you.</em></>}
         intro="Questions about cabinetry, timelines or the visualizer? Reach out, or send a request below and we'll respond personally."
         crumbs={[{ name: "Contact", path: "/contact" }]}
       />
@@ -65,7 +65,7 @@ export default function ContactPage() {
             {site.primaryServiceAreas.map((a) => (
               <li key={a} className="flex items-center justify-between py-4 font-serif text-[1.6rem] text-charcoal">
                 {a}
-                <span className="h-1.5 w-1.5 rounded-full bg-oak" aria-hidden />
+                <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden />
               </li>
             ))}
           </ul>

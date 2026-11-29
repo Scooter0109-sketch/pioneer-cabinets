@@ -2,44 +2,58 @@
 
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useMemo, useState } from "react";
-import { projects, projectStyles, type Project } from "@/content/gallery";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { projects, projectCategories, type Project } from "@/content/gallery";
 import { ProjectCard } from "./ProjectCard";
 import { BeforeAfterSlider } from "@/components/ui/BeforeAfterSlider";
-import { KitchenScene } from "@/components/art/CabinetArt";
-import { MediaFrame } from "@/components/ui/MediaFrame";
 import { ButtonLink } from "@/components/ui/Button";
-import { PlaceholderBadge } from "@/components/ui/Placeholder";
 import { cn } from "@/lib/cn";
 
-const DATED_PALETTE = { wall: "#D9CDB4", door: "#B98A52", counter: "#B7A68C", accent: "#7A5A3A", island: "#B98A52" };
-
 export function GalleryGrid() {
-  const [filter, setFilter] = useState<(typeof projectStyles)[number]>("All");
+  const [filter, setFilter] = useState<(typeof projectCategories)[number]>("All");
   const [beforeAfterOnly, setBeforeAfterOnly] = useState(false);
   const [open, setOpen] = useState<Project | null>(null);
+  const [photo, setPhoto] = useState(0);
+  const anyBeforeAfter = projects.some((p) => p.beforeImage);
 
   const list = useMemo(
-    () => projects.filter((p) => (filter === "All" || p.style === filter) && (!beforeAfterOnly || p.hasBeforeAfter)),
+    () => projects.filter((p) => (filter === "All" || p.category === filter) && (!beforeAfterOnly || p.beforeImage)),
     [filter, beforeAfterOnly],
+  );
+
+  const openProject = (p: Project) => {
+    setPhoto(0);
+    setOpen(p);
+  };
+
+  const step = useCallback(
+    (d: number) => {
+      if (!open) return;
+      setPhoto((i) => (i + d + open.images.length) % open.images.length);
+    },
+    [open],
   );
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(null);
+      if (e.key === "ArrowRight") step(1);
+      if (e.key === "ArrowLeft") step(-1);
+    };
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+  }, [open, step]);
 
   return (
     <>
       <div className="flex flex-col gap-6 border-b border-line pb-8 md:flex-row md:items-center md:justify-between">
-        <div role="group" aria-label="Filter by style" className="-mx-1 flex flex-wrap gap-1">
-          {projectStyles.map((s) => (
+        <div role="group" aria-label="Filter projects" className="-mx-1 flex flex-wrap gap-1">
+          {projectCategories.map((s) => (
             <button
               key={s}
               type="button"
@@ -54,10 +68,12 @@ export function GalleryGrid() {
             </button>
           ))}
         </div>
-        <label className="flex cursor-pointer items-center gap-3 text-[0.72rem] font-medium uppercase tracking-[0.16em] text-stone">
-          <input type="checkbox" checked={beforeAfterOnly} onChange={(e) => setBeforeAfterOnly(e.target.checked)} className="h-4 w-4 accent-[#1f1d1a]" />
-          Before &amp; after only
-        </label>
+        {anyBeforeAfter && (
+          <label className="flex cursor-pointer items-center gap-3 text-[0.72rem] font-medium uppercase tracking-[0.16em] text-stone">
+            <input type="checkbox" checked={beforeAfterOnly} onChange={(e) => setBeforeAfterOnly(e.target.checked)} className="h-4 w-4 accent-[#1f1d1a]" />
+            Before &amp; after only
+          </label>
+        )}
       </div>
 
       <p className="mt-6 text-sm text-stone" aria-live="polite">
@@ -76,7 +92,7 @@ export function GalleryGrid() {
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className="mb-12 break-inside-avoid"
             >
-              <ProjectCard project={p} onOpen={() => setOpen(p)} />
+              <ProjectCard project={p} onOpen={() => openProject(p)} />
             </motion.li>
           ))}
         </AnimatePresence>
@@ -89,7 +105,7 @@ export function GalleryGrid() {
             role="dialog"
             aria-modal="true"
             aria-label={open.title}
-            className="fixed inset-0 z-[60] flex items-center justify-center bg-charcoal/90 p-4 backdrop-blur-sm sm:p-8"
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-charcoal/90 p-3 backdrop-blur-sm sm:p-8"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -103,43 +119,62 @@ export function GalleryGrid() {
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="relative aspect-[4/3] bg-cream lg:aspect-auto lg:min-h-[560px]">
-                {open.hasBeforeAfter ? (
-                  <BeforeAfterSlider
-                    className="!absolute inset-0"
-                    before={
-                      open.beforeImage ? (
-                        <Image src={open.beforeImage} alt={`${open.title} before`} fill className="object-cover" sizes="70vw" />
-                      ) : (
-                        <KitchenScene variant="raised" palette={DATED_PALETTE} className="h-full w-full" />
-                      )
-                    }
-                    after={
-                      open.image ? (
-                        <Image src={open.image} alt={`${open.title} after`} fill className="object-cover" sizes="70vw" />
-                      ) : (
-                        <KitchenScene variant={open.art} palette={open.palette} className="h-full w-full" />
-                      )
-                    }
-                  />
-                ) : (
-                  <div className="absolute inset-0">
-                    <MediaFrame src={open.image} alt={open.title} variant={open.art} palette={open.palette} className="h-full w-full" label={false} />
-                  </div>
+              <div className="flex flex-col bg-charcoal">
+                <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[560px] lg:flex-1">
+                  {open.beforeImage && photo === 0 ? (
+                    <BeforeAfterSlider
+                      className="!absolute inset-0"
+                      before={<Image src={open.beforeImage} alt={`${open.title} before`} fill className="object-contain" sizes="70vw" />}
+                      after={<Image src={open.images[0]} alt={open.imageAlts[0] ?? open.title} fill className="object-contain" sizes="70vw" />}
+                    />
+                  ) : (
+                    <Image
+                      key={open.images[photo]}
+                      src={open.images[photo]}
+                      alt={open.imageAlts[photo] ?? open.title}
+                      fill
+                      sizes="(min-width:1024px) 70vw, 100vw"
+                      className="animate-fade-in object-contain"
+                    />
+                  )}
+                  {open.images.length > 1 && (
+                    <>
+                      <ArrowButton side="left" onClick={() => step(-1)} />
+                      <ArrowButton side="right" onClick={() => step(1)} />
+                      <span className="absolute bottom-3 left-3 bg-charcoal/70 px-2 py-1 text-[0.62rem] tracking-[0.14em] text-ivory">
+                        {photo + 1} / {open.images.length}
+                      </span>
+                    </>
+                  )}
+                </div>
+                {open.images.length > 1 && (
+                  <ul className="flex gap-2 overflow-x-auto p-3">
+                    {open.images.map((src, i) => (
+                      <li key={src} className="shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => setPhoto(i)}
+                          aria-label={`Show photo ${i + 1}`}
+                          aria-pressed={photo === i}
+                          className={cn("relative block h-14 w-20 overflow-hidden ring-1 transition-opacity", photo === i ? "ring-sand" : "opacity-60 ring-transparent hover:opacity-100")}
+                        >
+                          <Image src={src} alt="" fill sizes="80px" className="object-cover" />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
                 )}
               </div>
               <div className="flex flex-col p-8 sm:p-10">
-                <p className="eyebrow">{open.style}</p>
-                <h2 className="mt-3 font-serif text-[2.2rem] leading-tight">{open.title}</h2>
-                <p className="mt-2 text-sm text-stone">{open.location ?? "Location placeholder"}</p>
+                <p className="eyebrow">{open.category}</p>
+                <h2 className="mt-3 font-serif text-[2.1rem] leading-tight">{open.title}</h2>
+                <p className="mt-2 text-sm text-stone">
+                  {open.status}
+                  {open.location ? ` · ${open.location}` : ""}
+                </p>
                 <p className="mt-6 leading-relaxed text-stone">{open.summary}</p>
-                {open.placeholder && (
-                  <div className="mt-6">
-                    <PlaceholderBadge>Sample — replace with a real completed project</PlaceholderBadge>
-                  </div>
-                )}
                 <div className="mt-auto space-y-3 pt-10">
-                  <ButtonLink href={`/quote?style=${open.style.toLowerCase().replace(/\s+/g, "-")}`} className="w-full" arrow>
+                  <ButtonLink href={`/quote?style=${open.styleSlug}`} className="w-full" arrow>
                     Request a similar quote
                   </ButtonLink>
                   <button type="button" onClick={() => setOpen(null)} className="w-full py-3 text-[0.72rem] font-medium uppercase tracking-[0.18em] text-stone hover:text-charcoal">
@@ -160,5 +195,23 @@ export function GalleryGrid() {
         )}
       </AnimatePresence>
     </>
+  );
+}
+
+function ArrowButton({ side, onClick }: { side: "left" | "right"; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={side === "left" ? "Previous photo" : "Next photo"}
+      className={cn(
+        "absolute top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-ivory/85 text-charcoal shadow transition-colors hover:bg-ivory",
+        side === "left" ? "left-3" : "right-3",
+      )}
+    >
+      <svg width="16" height="10" viewBox="0 0 18 10" fill="none" aria-hidden className={side === "left" ? "rotate-180" : ""}>
+        <path d="M0 5h16M12 1l4 4-4 4" stroke="currentColor" strokeWidth="1.3" />
+      </svg>
+    </button>
   );
 }

@@ -21,7 +21,7 @@ export type Collection = {
 /**
  * Style descriptions are general design characteristics, not product
  * specifications. Exact door profiles, wood species, construction and
- * finish availability must be confirmed with Pioneer Cabinets' suppliers.
+ * finish availability must be confirmed with Pioneer Cabinets & Flooring' suppliers.
  */
 export const collections: Collection[] = [
   {

@@ -11,12 +11,12 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "Kitchen Cabinets in Elyria, Ohio | Pioneer Cabinets",
+    title: "Kitchen Cabinets in Elyria, Ohio | Pioneer Cabinets & Flooring",
     description:
       "Premium kitchen cabinets and personalized design in Elyria, Lorain County and Northeast Ohio. Explore shaker, modern and natural wood cabinetry, visualize your kitchen with AI, and request a free quote.",
     path: "/",
   }),
-  title: { absolute: "Kitchen Cabinets in Elyria, Ohio | Pioneer Cabinets" },
+  title: { absolute: "Kitchen Cabinets in Elyria, Ohio | Pioneer Cabinets & Flooring" },
 };
 
 export default function HomePage() {

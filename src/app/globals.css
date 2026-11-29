@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ──────────────────────────────────────────────────────────────
-   Pioneer Cabinets design system
+   Pioneer Cabinets & Flooring design system
    Warm ivory · cream · charcoal · natural oak
    ────────────────────────────────────────────────────────────── */
 @theme {
@@ -9,8 +9,9 @@
   --color-cream: #efe8dc;
   --color-linen: #e6dccb;
   --color-sand: #d8c8ae;
-  --color-oak: #b08a5b;
-  --color-oak-deep: #8a6a43;
+  --color-brand: #8b3a3e; /* logo maroon */
+  --color-brand-deep: #6d2a2e;
+  --color-oak: #b08a5b; /* natural wood, used sparingly */
   --color-walnut: #5b4330;
   --color-stone: #777066;
   --color-ink: #2b2925;
@@ -20,6 +21,8 @@
 
   --font-serif: var(--font-display), "Cormorant Garamond", "Crimson Text", Georgia, serif;
   --font-sans: var(--font-body), "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-logo: var(--font-logo-face), "Graduate", "Rockwell", "Roboto Slab", Georgia, serif;
+  --font-logo-sub: var(--font-logo-sub-face), "Saira Condensed", "Arial Narrow", sans-serif;
 
   --text-display: clamp(2.9rem, 6.4vw, 6.25rem);
   --text-display--line-height: 0.98;
@@ -62,14 +65,14 @@
     font-feature-settings: "ss01", "kern";
   }
   ::selection {
-    background: var(--color-oak);
+    background: var(--color-brand);
     color: var(--color-ivory);
   }
   h1, h2, h3, h4 {
     @apply font-serif font-normal tracking-[-0.01em] text-charcoal;
   }
   :focus-visible {
-    outline: 2px solid var(--color-oak);
+    outline: 2px solid var(--color-brand);
     outline-offset: 3px;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -87,7 +90,7 @@
     @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-14;
   }
   .eyebrow {
-    @apply font-sans text-[0.68rem] font-medium uppercase tracking-label text-oak-deep;
+    @apply font-sans text-[0.68rem] font-medium uppercase tracking-label text-brand;
   }
   .rule {
     @apply h-px w-full bg-line;
@@ -110,6 +113,6 @@
     @apply mb-1 block text-[0.68rem] font-medium uppercase tracking-[0.18em] text-stone;
   }
   .placeholder-mark {
-    @apply inline-flex items-center gap-1.5 border border-dashed border-oak/60 bg-oak/5 px-1.5 py-0.5 font-sans text-[0.7rem] font-medium tracking-wide text-oak-deep;
+    @apply inline-flex items-center gap-1.5 border border-dashed border-brand/50 bg-brand/5 px-1.5 py-0.5 font-sans text-[0.7rem] font-medium tracking-wide text-brand;
   }
 }

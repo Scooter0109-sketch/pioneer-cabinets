@@ -11,7 +11,7 @@ export const env = {
   openaiInputFidelity: process.env.OPENAI_INPUT_FIDELITY ?? "high",
   resendKey: process.env.RESEND_API_KEY || "",
   leadTo: process.env.LEAD_NOTIFICATION_EMAIL || "",
-  leadFrom: process.env.LEAD_FROM_EMAIL || "Pioneer Cabinets Website <onboarding@resend.dev>",
+  leadFrom: process.env.LEAD_FROM_EMAIL || "Pioneer Cabinets & Flooring Website <onboarding@resend.dev>",
   turnstileSecret: process.env.TURNSTILE_SECRET_KEY || "",
   adminPassword: process.env.ADMIN_PASSWORD || "",
   adminSecret: process.env.ADMIN_SESSION_SECRET || "",

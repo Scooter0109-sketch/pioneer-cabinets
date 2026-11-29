@@ -35,7 +35,7 @@ export default async function AdminPage() {
   if (!(await isAdmin())) {
     return (
       <section className="container-x min-h-[70vh] pb-24 pt-40">
-        <p className="eyebrow">Pioneer Cabinets</p>
+        <p className="eyebrow">Pioneer Cabinets & Flooring</p>
         <h1 className="mb-10 mt-4 text-headline">Admin dashboard</h1>
         <AdminLogin configured={adminConfigured()} />
       </section>
@@ -59,7 +59,7 @@ export default async function AdminPage() {
     <section className="container-x pb-24 pt-36">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="eyebrow">Pioneer Cabinets</p>
+          <p className="eyebrow">Pioneer Cabinets & Flooring</p>
           <h1 className="mt-4 text-headline">Admin dashboard</h1>
         </div>
         <LogoutButton />
@@ -108,7 +108,7 @@ export default async function AdminPage() {
                       <td className="px-4 py-3 text-stone">{l.budget ?? "—"}</td>
                       <td className="px-4 py-3">
                         <span className="capitalize">{l.type}</span>
-                        {l.visualizer_generation_id && <span className="ml-2 bg-oak/15 px-1.5 py-0.5 text-[0.6rem] uppercase tracking-wider text-oak-deep">Design</span>}
+                        {l.visualizer_generation_id && <span className="ml-2 bg-brand/15 px-1.5 py-0.5 text-[0.6rem] uppercase tracking-wider text-brand-deep">Design</span>}
                       </td>
                     </tr>
                   ))}
@@ -124,8 +124,8 @@ export default async function AdminPage() {
 
 function Status({ ok, label }: { ok: boolean; label: string }) {
   return (
-    <span className={`inline-flex items-center gap-2 border px-3 py-1.5 ${ok ? "border-line text-charcoal" : "border-oak/50 bg-oak/10 text-oak-deep"}`}>
-      <span className={`h-1.5 w-1.5 rounded-full ${ok ? "bg-emerald-600" : "bg-oak"}`} />
+    <span className={`inline-flex items-center gap-2 border px-3 py-1.5 ${ok ? "border-line text-charcoal" : "border-brand/50 bg-brand/10 text-brand-deep"}`}>
+      <span className={`h-1.5 w-1.5 rounded-full ${ok ? "bg-emerald-600" : "bg-brand"}`} />
       {label}
     </span>
   );
